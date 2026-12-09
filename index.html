@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bonattour — Experiências na Europa: café em Versalhes e jantar num palácio no Porto</title>
-<meta name="description" content="Café da manhã dentro de Versalhes e jantar num palácio no Porto. Escolha a experiência, conte a data e a Bonattour reserva pra você. Em até 5x sem juros.">
+<title>Bonattour — Café em Versalhes, jantar num palácio no Porto e Punta Cana all inclusive</title>
+<meta name="description" content="Café da manhã dentro de Versalhes, jantar num palácio no Porto e 7 noites all inclusive em Punta Cana. Escolha a viagem, conte a data e a Bonattour reserva pra você.">
 <meta name="theme-color" content="#16233A">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Bonattour · Experiências que quase ninguém conhece">
-<meta property="og:description" content="Café da manhã dentro de Versalhes e jantar num palácio no Porto. A Bonattour reserva pra você.">
+<meta property="og:description" content="Café da manhã dentro de Versalhes, jantar num palácio no Porto e Punta Cana all inclusive. A Bonattour reserva pra você.">
 <meta property="og:image" content="img/versalhes-cafe-royal.jpg">
 <link rel="icon" type="image/png" href="img/logo-bonattour.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -421,9 +421,80 @@ footer small{opacity:.75}
   .bp-line svg{left:calc(50% - 11px)}
   .bp-bar::after{display:none}
 }
+
+
+/* ============ ABERTURA "PELA JANELA DO AVIÃO" ============
+   A página abre dentro da cabine. A cortina da janela sobe sozinha e mostra o mar de nuvens.
+   Conforme a pessoa desce, a câmera atravessa a janela e as nuvens e chega à praia.
+   A rolagem NÃO é bloqueada: o JS só lê a posição e atualiza variáveis CSS (--S, --co, --tx, --cn, --cno, --k, --po, --ps, --fim).
+   Sem JS ou com "reduzir movimento": fica a cena da janela parada (cortina aberta). */
+.voo{position:relative;z-index:2;height:230vh;background:var(--noite)}
+.voo-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  --jw:clamp(210px,min(23vw,44svh),360px); --jh:calc(var(--jw)*1.4); --jx:70vw; --jy:52svh}
+.voo-cena{position:absolute;inset:0}
+.voo-cena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.c-praia{position:absolute;inset:0;transform:scale(var(--ps,1.35));transform-origin:var(--jx) var(--jy)}
+.c-nuvens{position:absolute;inset:-4%;transform:scale(var(--cn,1));transform-origin:var(--jx) var(--jy);opacity:var(--cno,1)}
+.c-nuvens img{object-position:50% 38%;animation:deriva 38s ease-in-out infinite alternate}
+@keyframes deriva{from{transform:translateX(-2.5%) scale(1.06)}to{transform:translateX(2.5%) scale(1.06)}}
+.puff{position:absolute;left:var(--jx);top:var(--jy);width:70vmax;height:42vmax;margin:-21vmax 0 0 -35vmax;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,252,246,.96),rgba(255,248,236,.7) 45%,rgba(255,248,236,0) 78%);filter:blur(6px);
+  transform:translate(calc(var(--dx)*var(--k,0)),calc(var(--dy)*var(--k,0))) scale(calc(.5 + 2.4*var(--k,0)));opacity:calc(var(--po,0)*var(--pf,1));pointer-events:none}
+/* cabine: parede com um "furo" no formato da janela (máscara) */
+.camera{position:absolute;inset:0;transform:scale(var(--S,1));transform-origin:var(--jx) var(--jy);opacity:var(--co,1);will-change:transform}
+.cabine{position:absolute;inset:0;
+  background:radial-gradient(calc(var(--jw)*1.5) calc(var(--jh)*1.1) at var(--jx) var(--jy),rgba(233,190,120,.20),transparent 70%),
+    radial-gradient(120vw 80vh at 10% 0%,rgba(30,58,100,.55),transparent 60%),linear-gradient(180deg,#141F33 0%,#0B1322 100%);
+  -webkit-mask:linear-gradient(#000 0 0),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'%3E%3Crect width='100' height='140' rx='44' ry='44'/%3E%3C/svg%3E") no-repeat calc(var(--jx) - var(--jw)/2) calc(var(--jy) - var(--jh)/2)/var(--jw) var(--jh);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'%3E%3Crect width='100' height='140' rx='44' ry='44'/%3E%3C/svg%3E") no-repeat calc(var(--jx) - var(--jw)/2) calc(var(--jy) - var(--jh)/2)/var(--jw) var(--jh);
+  mask-composite:exclude}
+/* painéis da parede da cabine (linhas sutis) */
+.cabine::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(33.33vw - 1px),rgba(243,237,226,.045) calc(33.33vw - 1px) 33.33vw)}
+.moldura{position:absolute;left:calc(var(--jx) - var(--jw)/2 - 18px);top:calc(var(--jy) - var(--jh)/2 - 18px);width:calc(var(--jw) + 36px);height:calc(var(--jh) + 36px);
+  border-radius:44% / 31.4%;border:18px solid #1C2A42;
+  box-shadow:0 0 0 1px rgba(212,175,90,.45),0 0 0 7px rgba(10,17,29,.55),0 40px 80px -30px rgba(0,0,0,.95),inset 0 0 0 1px rgba(212,175,90,.35),inset 0 14px 30px rgba(0,0,0,.55),inset 0 -6px 18px rgba(0,0,0,.35)}
+.vidro{position:absolute;inset:0;border-radius:44% / 31.4%;overflow:hidden}
+.vidro::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,transparent 30%,rgba(255,255,255,.16) 42%,transparent 50%,transparent 62%,rgba(255,255,255,.07) 68%,transparent 74%)}
+.cortina{position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(180deg,#DADCE0,#C3C7CE 92%,#9EA3AC);
+  box-shadow:inset 0 -10px 14px -8px rgba(0,0,0,.35);transform:translateY(-102%);animation:cortina 1.9s cubic-bezier(.6,0,.2,1) .5s both}
+.cortina::after{content:"";position:absolute;left:38%;right:38%;bottom:10px;height:7px;border-radius:6px;background:#8E949E;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+@keyframes cortina{from{transform:translateY(-38%)}to{transform:translateY(-102%)}}
+.nevoa{position:absolute;inset:0;pointer-events:none;opacity:var(--nv,0);background:radial-gradient(circle at var(--jx) var(--jy),#FFFBF4 0,#F5F0E7 55%,#E7E2DA 100%)}
+.voo-txt{position:absolute;left:max(24px,calc((100vw - 1200px)/2 + 24px));top:50%;transform:translateY(calc(-50% - 60px*var(--tx,0)));opacity:calc(1 - var(--tx,0));max-width:min(36rem,50vw)}
+.voo-txt h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.6rem,5.4vw,4.8rem);line-height:1.0;letter-spacing:-.015em;margin:16px 0 18px}
+.voo-txt h2 em{font-style:italic;color:var(--ouro-2)}
+.voo-txt p.lead{font-size:1.12rem;color:var(--muted);margin:0 0 28px;max-width:26em}
+.voo-dica{display:inline-flex;align-items:center;gap:12px;font-family:var(--mono);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro-2)}
+.voo-dica i{display:block;width:1px;height:34px;background:linear-gradient(var(--ouro),transparent);animation:desce 1.8s ease-in-out infinite}
+@keyframes desce{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.voo-fim{position:absolute;left:0;right:0;bottom:0;padding:0 24px 9vh;text-align:center;opacity:var(--fim,0);transform:translateY(calc(24px*(1 - var(--fim,0))));
+  background:linear-gradient(180deg,transparent,rgba(10,17,29,.55) 55%,rgba(10,17,29,.8));padding-top:22vh;pointer-events:none}
+.voo-fim p{margin:0}
+.voo-fim .kicker{justify-content:center}
+.voo-fim strong{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(2rem,4.6vw,3.6rem);line-height:1.05;margin:12px 0 0;color:var(--marfim)}
+.voo-fim strong em{font-style:italic;color:var(--ouro-2)}
+@media(max-width:820px){
+  .voo{height:210vh}
+  .voo-sticky{--jw:min(50vw,30svh);--jx:50vw;--jy:63svh}
+  .voo-txt{left:22px;right:22px;top:9svh;transform:translateY(calc(-40px*var(--tx,0)));max-width:none;text-align:center}
+  .voo-txt .kicker{justify-content:center}
+  .voo-txt h2{font-size:clamp(2.1rem,9vw,2.8rem);margin:10px 0 0}
+  .voo-txt p.lead{display:none}
+  .voo-txt .voo-dica{margin-top:14px}
+  .moldura{border-width:13px;left:calc(var(--jx) - var(--jw)/2 - 13px);top:calc(var(--jy) - var(--jh)/2 - 13px);width:calc(var(--jw) + 26px);height:calc(var(--jh) + 26px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .voo{height:auto}
+  .voo-sticky{position:relative}
+  .c-nuvens img,.voo-dica i{animation:none}
+  .cortina{animation:none;transform:translateY(-102%)}
+}
 </style>
 </head>
 <body>
+<!-- Meta Pixel (sem JavaScript); o script fica no bloco "tracking", com o ID em CONFIG.META_PIXEL_ID -->
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2185131442878513&amp;ev=PageView&amp;noscript=1"></noscript>
 <a class="skip" href="#ofertas">Ir para as ofertas</a>
 
 <header class="band">
@@ -440,13 +511,44 @@ footer small{opacity:.75}
 </header>
 
 <main>
+  <!-- ABERTURA: pela janela do avião (ver CSS .voo). Fotos: Unsplash (licença livre). -->
+  <section class="voo" id="voo" aria-labelledby="vooH">
+    <div class="voo-sticky">
+      <div class="voo-cena" aria-hidden="true">
+        <div class="c-praia"><img src="https://images.unsplash.com/photo-1514130667032-770bbfe7b7b2?auto=format&amp;fit=crop&amp;w=1800&amp;q=65" srcset="https://images.unsplash.com/photo-1514130667032-770bbfe7b7b2?auto=format&amp;fit=crop&amp;w=900&amp;h=1600&amp;q=60 900w, https://images.unsplash.com/photo-1514130667032-770bbfe7b7b2?auto=format&amp;fit=crop&amp;w=1800&amp;q=65 1800w" sizes="100vw" alt="" width="1800" height="1200" decoding="async"></div>
+        <div class="c-nuvens"><img src="https://images.unsplash.com/photo-1782236836427-44b95888dfce?auto=format&amp;fit=crop&amp;w=1800&amp;q=70" srcset="https://images.unsplash.com/photo-1782236836427-44b95888dfce?auto=format&amp;fit=crop&amp;w=1000&amp;h=1600&amp;q=65 1000w, https://images.unsplash.com/photo-1782236836427-44b95888dfce?auto=format&amp;fit=crop&amp;w=1800&amp;q=70 1800w" sizes="100vw" alt="" width="1800" height="1000" fetchpriority="high"></div>
+        <i class="puff" style="--dx:-55vmax;--dy:-30vmax;--pf:1"></i>
+        <i class="puff" style="--dx:50vmax;--dy:-36vmax;--pf:.9"></i>
+        <i class="puff" style="--dx:-48vmax;--dy:34vmax;--pf:.95"></i>
+        <i class="puff" style="--dx:58vmax;--dy:28vmax;--pf:1"></i>
+        <i class="puff" style="--dx:0vmax;--dy:-50vmax;--pf:.8"></i>
+        <i class="puff" style="--dx:4vmax;--dy:52vmax;--pf:.85"></i>
+      </div>
+      <div class="camera" aria-hidden="true">
+        <div class="cabine"></div>
+        <div class="moldura"><div class="vidro"><div class="cortina"></div></div></div>
+      </div>
+      <div class="nevoa" aria-hidden="true"></div>
+      <div class="voo-txt">
+        <p class="kicker"><i></i>Concierge de viagem</p>
+        <h2 id="vooH">Sua viagem, <em>do jeito certo.</em></h2>
+        <p class="lead">Europa e Caribe com quem cuida de cada detalhe, do embarque à volta para casa.</p>
+        <span class="voo-dica" aria-hidden="true"><i></i>Role para decolar</span>
+      </div>
+      <div class="voo-fim" aria-hidden="true">
+        <p class="kicker"><i></i>Bonattour · pouso autorizado<i></i></p>
+        <strong>Agora é só escolher <em>o seu destino.</em></strong>
+      </div>
+    </div>
+  </section>
+
   <section class="hero" aria-labelledby="h1">
     <div class="container">
       <div class="hero-top">
         <div>
-          <p class="kicker"><i></i>Experiências na Europa</p>
+          <p class="kicker"><i></i>Europa e Caribe</p>
           <h1 id="h1">Experiências que <em>quase ninguém conhece.</em></h1>
-          <p class="sub">Café da manhã dentro de Versalhes, jantar num palácio no Porto. Escolha a experiência, conte a data e a Bonattour reserva pra você, em até 5x sem juros.</p>
+          <p class="sub">Café da manhã dentro de Versalhes, jantar num palácio no Porto, 7 noites all inclusive em Punta Cana. Escolha a viagem, conte a data e a Bonattour reserva pra você.</p>
         </div>
         <!-- cartão de embarque animado: alterna entre as OFERTAS e abre o formulário da oferta exibida -->
         <div class="bp-stage" id="bpStage">
@@ -482,8 +584,8 @@ footer small{opacity:.75}
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>Versalhes</span><span class="sep">✦</span><span>Porto</span><span class="sep">✦</span><span>Paris</span><span class="sep">✦</span><span>Orlando</span><span class="sep">✦</span><span>Capadócia</span><span class="sep">✦</span><span>Istambul</span><span class="sep">✦</span><span>Lisboa</span><span class="sep">✦</span>
-      <span>Versalhes</span><span class="sep">✦</span><span>Porto</span><span class="sep">✦</span><span>Paris</span><span class="sep">✦</span><span>Orlando</span><span class="sep">✦</span><span>Capadócia</span><span class="sep">✦</span><span>Istambul</span><span class="sep">✦</span><span>Lisboa</span><span class="sep">✦</span>
+      <span>Versalhes</span><span class="sep">✦</span><span>Porto</span><span class="sep">✦</span><span>Punta Cana</span><span class="sep">✦</span><span>Paris</span><span class="sep">✦</span><span>Orlando</span><span class="sep">✦</span><span>Capadócia</span><span class="sep">✦</span><span>Istambul</span><span class="sep">✦</span><span>Lisboa</span><span class="sep">✦</span>
+      <span>Versalhes</span><span class="sep">✦</span><span>Porto</span><span class="sep">✦</span><span>Punta Cana</span><span class="sep">✦</span><span>Paris</span><span class="sep">✦</span><span>Orlando</span><span class="sep">✦</span><span>Capadócia</span><span class="sep">✦</span><span>Istambul</span><span class="sep">✦</span><span>Lisboa</span><span class="sep">✦</span>
     </div>
   </div>
 
@@ -562,10 +664,10 @@ footer small{opacity:.75}
 var CONFIG = {
   EMPRESA: 'Bonattour',
   // WhatsApp da agência: DDI + DDD + número, só dígitos. Ex.: '5511999999999'
-  WHATSAPP: '556599378410', // atendimento Bonattour: (65) 9937-8410
+  WHATSAPP: '5565999378410', // atendimento Bonattour: (65) 99937-8410 (conferido no site oficial em 08/12/2026)
   // URL do Web App do Google Apps Script (ver LEIA-ME.md). Vazio = só guarda no navegador.
   LEAD_ENDPOINT: 'https://script.google.com/macros/s/AKfycbwJwJHV7weWwoDIbTRxYgK2OOyMxps5UybJ26Sz_ohcm9uk78Ich97L9VWlF6ZtF_yF2g/exec',
-  META_PIXEL_ID: '', // [[PENDENTE]] opcional
+  META_PIXEL_ID: '2185131442878513', // Meta Pixel da Bonattour (03/12/2026)
   GA4_ID: ''         // [[PENDENTE]] opcional. Ex.: 'G-XXXXXXX'
 };
 
@@ -648,6 +750,33 @@ var OFERTAS = [
     preco: 'R$ 530', precoLabel: 'O casal', parcelamento: 'em até 5x sem juros',
     pessoasDica: 'O valor de R$ 530 é para 2 pessoas.',
     aviso: 'Disponibilidade e condições confirmadas pelo consultor no WhatsApp.'
+  },
+  /* Pacote tirado do vídeo da Bonattour (03/12/2026) — ver referencias/video-oferta.mp4.
+     O vídeo traz só: destino, datas, 7 noites all inclusive, voo direto de São Paulo, Saona incluso, R$ 7.690 por pessoa ou 10x R$ 794.
+     [[PENDENTE: confirmar com o cliente: hotel e tipo de quarto, base de ocupação (dupla?), se inclui traslados, bagagem e taxas,
+       se 10x é com ou sem juros (10 x 794 = R$ 7.940), e política de cancelamento]] */
+  {
+    id: 'punta-cana',
+    etiqueta: 'Caribe · All Inclusive',
+    titulo: 'Punta Cana All Inclusive',
+    subtitulo: '7 noites all inclusive em Punta Cana, com voo direto de São Paulo e passeio à Ilha Saona incluso.',
+    codigo: 'PUJ', cidade: 'Punta Cana',
+    resumo: '7 noites all inclusive',
+    imagens: [
+      { src:'https://images.unsplash.com/photo-1781901227396-34e5fc040091?auto=format&fit=crop&w=900&h=600&q=70', legenda:'Areia branca e mar turquesa em Punta Cana', credito:'Miltiadis Fragkidis / Unsplash' },
+      { src:'https://images.unsplash.com/photo-1705507972578-78537a2dda73?auto=format&fit=crop&w=600&h=450&q=70', legenda:'Coqueiros e guarda-sóis de palha', credito:'Kalyan Mukherjee / Unsplash' },
+      { src:'https://images.unsplash.com/photo-1781901379467-0de4e6c5c7cb?auto=format&fit=crop&w=600&h=450&q=70', legenda:'Litoral de Punta Cana visto do alto', credito:'Miltiadis Fragkidis / Unsplash' }
+    ],
+    periodo: '2 a 9 de junho de 2027',
+    dataCurta: '02–09 JUN 2027',
+    noites: '7 noites',
+    embarque: 'São Paulo · voo direto',
+    hospedagem: '',
+    inclui: ['Voo direto saindo de São Paulo', '7 noites em regime all inclusive', 'Passeio à Ilha Saona'],
+    naoInclui: [],
+    preco: 'R$ 7.690', precoLabel: 'Por pessoa', parcelamento: 'ou 10x de R$ 794',
+    perguntarAereo: false,
+    aviso: 'Hotel, tipo de quarto, base de ocupação e condições de pagamento confirmados pelo consultor no WhatsApp. Sujeito a disponibilidade.'
   }
 ];
 
@@ -696,8 +825,43 @@ var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySele
 var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function store(k,v){try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)||'null'); localStorage.setItem(k,JSON.stringify(v)); }catch(e){return null}}
+/* ---------- abertura "pela janela do avião" (seção .voo) ----------
+   Só LÊ a posição da rolagem (não bloqueia nem suaviza o scroll) e atualiza variáveis CSS. */
+(function(){
+  var sec=document.getElementById('voo'); if(!sec || reduce) return;
+  var st=sec.querySelector('.voo-sticky'), mold=sec.querySelector('.moldura');
+  var cl=function(x){return x<0?0:x>1?1:x};
+  var eIn=function(x){return x*x*x}, eOut=function(x){return 1-Math.pow(1-x,3)}, eIO=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+  var pend=false, ult=-1, smax=10;
+  function medir(){ var w=mold.offsetWidth||300, h=mold.offsetHeight||420; smax=2.6*Math.max(innerWidth/w, innerHeight/h); ult=-1; }
+  function set(k,v){ st.style.setProperty(k,v.toFixed(4)); }
+  function update(){
+    pend=false;
+    var r=sec.getBoundingClientRect(), total=r.height-innerHeight;
+    if(r.bottom<0 || r.top>innerHeight) return;
+    var p=cl(-r.top/(total||1));
+    if(Math.abs(p-ult)<.0004) return; ult=p;
+    set('--tx', eOut(cl(p/.2)));                                  // texto sai
+    var z=eIn(cl(p/.5));                                         // câmera atravessa a janela
+    set('--S', 1+(smax-1)*z);
+    set('--co', 1-cl((p-.4)/.1));
+    var k=cl((p-.26)/.44);                                         // nuvens passando pela câmera
+    set('--k', eOut(k)); set('--po', Math.sin(k*Math.PI)*.92);
+    set('--cn', 1+.7*eIO(cl((p-.2)/.45)));
+    set('--cno', 1-cl((p-.45)/.06));                             // troca nuvens → praia escondida pela névoa
+    set('--nv', Math.pow(Math.sin(cl((p-.3)/.36)*Math.PI),1.6));  // névoa: tela branca no meio da travessia
+    set('--ps', 1.35-.35*eOut(cl((p-.45)/.55)));                    // descendo até a praia
+    set('--fim', eOut(cl((p-.76)/.18)));
+  }
+  function onScroll(){ if(!pend){ pend=true; requestAnimationFrame(update); } }
+  medir(); update();
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){ medir(); onScroll(); });
+})();
+/* Meta: eventos padrão vão com fbq('track'); os nossos (EtapaFormulario, FechouFormulario) com fbq('trackCustom') */
+var FB_PADRAO=/^(PageView|ViewContent|InitiateCheckout|Lead|Contact)$/;
 function track(meta, ga, params){
-  try{ if(window.fbq && meta) fbq('track', meta, params||{}); }catch(e){}
+  try{ if(window.fbq && meta) fbq(FB_PADRAO.test(meta)?'track':'trackCustom', meta, params||{}); }catch(e){}
   try{ if(window.gtag && ga) gtag('event', ga, params||{}); }catch(e){}
   try{ (window.dataLayer=window.dataLayer||[]).push(Object.assign({event:ga},params||{})); }catch(e){}
 }
@@ -712,6 +876,7 @@ $('#ano').textContent = new Date().getFullYear();
 /* ---------- tracking (só carrega com IDs configurados) ---------- */
 if(CONFIG.META_PIXEL_ID){
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq.disablePushState = true; // PageView só na entrada; abrir/fechar oferta já é medido por ViewContent/FechouFormulario
   fbq('init', CONFIG.META_PIXEL_ID); fbq('track','PageView');
 }
 if(CONFIG.GA4_ID){
@@ -720,6 +885,8 @@ if(CONFIG.GA4_ID){
 }
 
 var params0 = new URLSearchParams(location.search); // UTMs da chegada
+/* parâmetros comuns dos eventos: qual oferta (id e nome) e o tipo */
+function evp(o,extra){ var p={oferta:o?o.id:'', content_name:o?o.titulo:'', content_category:(o&&o.id===SOB_MEDIDA.id)?'Viagem sob medida':(o&&o.experiencia?'Experiência':'Pacote')}; for(var k in (extra||{})) p[k]=extra[k]; return p; }
 function findOffer(id){
   id=(id||'').toLowerCase(); if(id===SOB_MEDIDA.id) return SOB_MEDIDA;
   for(var i=0;i<OFERTAS.length;i++) if(OFERTAS[i].id.toLowerCase()===id) return OFERTAS[i];
@@ -740,7 +907,7 @@ function findOffer(id){
         (o.etiqueta?'<span class="ocard-tag">'+esc(o.etiqueta)+'</span>':'')+(o.codigo?'<span class="ocard-stamp" aria-hidden="true">'+esc(o.codigo)+'</span>':'')+'</div>'+
       '<div class="ocard-body"><h2 id="oc-'+esc(o.id)+'">'+esc(o.titulo)+'</h2>'+
         (meta.length?'<ul class="ocard-meta">'+meta.map(function(m){return '<li>'+m[0]+esc(m[1])+'</li>'}).join('')+'</ul>':'')+
-        (o.experiencia && o.preco?'<p class="ocard-preco"><strong>'+esc(o.preco)+'</strong> '+esc((o.precoLabel||'').toLowerCase())+(o.parcelamento?' <span>'+esc(o.parcelamento)+'</span>':'')+'</p>':'')+
+        (o.preco?'<p class="ocard-preco"><strong>'+esc(o.preco)+'</strong> '+esc((o.precoLabel||'').toLowerCase())+(o.parcelamento?' <span>'+esc(o.parcelamento)+'</span>':'')+'</p>':'')+
         '<button type="button" class="btn btn-pri" data-open="'+esc(o.id)+'" aria-label="'+cta+': '+esc(o.titulo)+'">'+cta+' <span class="arw" aria-hidden="true">→</span></button>'+
       '</div></article>';
   }).join('');
@@ -1073,7 +1240,8 @@ function next(){
   collect();
   if(!validate()) return;
   save();
-  if(!iniciou){ iniciou=true; track('InitiateCheckout','inicio_formulario',{oferta:oferta.id}); }
+  if(!iniciou){ iniciou=true; track('InitiateCheckout','inicio_formulario',evp(oferta)); }
+  var st=steps(); track('EtapaFormulario','etapa_formulario',evp(oferta,{etapa:idx+1,total_etapas:st.length,pergunta:st[idx]}));
   if(idx>=steps().length-1) return finish();
   idx++; dir='fwd'; render();
   if(matchMedia('(max-width:1020px)').matches) $('.m-form').scrollIntoView({block:'start'});
@@ -1107,10 +1275,11 @@ function openForm(id, opts){
   $('.m-panel').scrollTop=0;
   setTimeout(function(){ var f=$('input:not([type=checkbox])',body); (f||$('#qTitle')).focus({preventScroll:true}); },50);
   if(!opts.fromUrl) history.pushState({mbt:o.id}, '', urlFor(o.id));
-  track('ViewContent','abrir_formulario',{oferta:o.id});
+  track('ViewContent','abrir_formulario',evp(o));
 }
 function hideForm(){
   if(!modalOpen) return;
+  if(!finalizado && oferta) track('FechouFormulario','fechar_formulario',evp(oferta,{etapa:idx+1,total_etapas:steps().length}));
   modal.classList.remove('on'); modal.setAttribute('aria-hidden','true');
   document.documentElement.style.overflow='';
   modalOpen=false;
@@ -1208,7 +1377,7 @@ function finish(){
   var done=function(){ success(lead); };
   var t=setTimeout(done,8000);           // não prende a pessoa: segue para o WhatsApp e o reenvio continua em segundo plano
   post(lead).catch(function(){}).then(function(){ clearTimeout(t); done(); });
-  track('Lead','generate_lead',{oferta:lead.oferta_id,classificacao:cls});
+  track('Lead','generate_lead',evp(o,{classificacao:cls}));
 }
 
 function waLink(lead){
@@ -1240,7 +1409,7 @@ function success(lead){
   '</div>';
   $('#qTitle').focus({preventScroll:true});
   var wa=$('#waBtn');
-  if(wa) wa.addEventListener('click',function(){ track('Contact','clique_whatsapp',{oferta:lead.oferta_id}); });
+  if(wa) wa.addEventListener('click',function(){ track('Contact','clique_whatsapp',evp(oferta,{classificacao:lead.classificacao})); });
 }
 
 /* ---------- chegada por link direto (?oferta=… ou ?destino=…) ---------- */
